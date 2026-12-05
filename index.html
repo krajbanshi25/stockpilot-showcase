@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockPilot: low-stock alerts for Shopify (demo app)</title>
+<meta name="description" content="StockPilot is a demo embedded Shopify app that watches inventory in real time and alerts merchants before best-sellers sell out.">
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#047857; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 40px; }
+  .eyebrow { color:var(--brand); font-weight:600; font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0; }
+  h1 { font-size:clamp(32px,5vw,48px); line-height:1.15; margin:12px 0 16px; max-width:760px; }
+  .lead { color:var(--muted); font-size:18px; max-width:640px; margin:0; }
+  .note { display:inline-block; margin-top:24px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--muted); font-size:14px; }
+  figure { margin:0 0 56px; }
+  figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 30px rgba(15,23,42,.08); }
+  figcaption { margin-top:12px; color:var(--muted); font-size:15px; }
+  figcaption strong { color:var(--ink); }
+  h2 { font-size:24px; margin:0 0 20px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-bottom:56px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .flow { background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:48px 0; margin-bottom:56px; }
+  ol { margin:0; padding-left:20px; color:var(--muted); }
+  ol li { margin-bottom:8px; } ol li strong { color:var(--ink); }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:56px; }
+  .tags span { border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  footer a { color:var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">StockPilot · Shopify app</p>
+    <h1>Low-stock alerts that warn merchants before best-sellers sell out.</h1>
+    <p class="lead">An embedded Shopify admin app that watches inventory in real time, alerts once when a product crosses its threshold, and re-arms after a restock.</p>
+    <span class="note">Demo project. The app runs inside a Shopify development store's admin, so these screenshots are from that store.</span>
+  </header>
+
+  <figure>
+    <img src="img/stockpilot-dashboard.jpg" alt="StockPilot dashboard with tracked, low and out-of-stock counts and a restock list" width="1568" height="711">
+    <figcaption><strong>Dashboard.</strong> Tracked, low and out-of-stock counts, a restock list sorted by urgency with links to each product, and recent alerts.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/stockpilot-thresholds.jpg" alt="Thresholds page with a shop-wide default and per-variant thresholds" width="1568" height="711">
+    <figcaption><strong>Thresholds.</strong> A shop-wide default, plus custom thresholds per variant, searchable by product name or SKU.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/stockpilot-settings.jpg" alt="Settings page for Slack and email alert channels" width="1568" height="711">
+    <figcaption><strong>Settings.</strong> Optional Slack and email alerts, with a "Send test alert" button to check them.</figcaption>
+  </figure>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Real-time checks</h3><p>The inventory_levels/update webhook checks stock the moment it changes, with no polling.</p></div>
+    <div class="card"><h3>Alert once, then re-arm</h3><p>No alert on every sale. One alert when a variant crosses its threshold, and it re-arms after a restock.</p></div>
+    <div class="card"><h3>Read-only and tidy</h3><p>Only read_products and read_inventory scopes. All shop data is deleted on uninstall.</p></div>
+    <div class="card"><h3>Tested logic</h3><p>The threshold and alert rules are pure functions with unit tests, separate from the Shopify plumbing.</p></div>
+  </div>
+</div>
+
+<section class="flow">
+  <div class="wrap">
+    <h2>How an alert happens</h2>
+    <ol>
+      <li><strong>Stock changes in Shopify:</strong> an order or a manual edit lowers a variant from 50 to 3.</li>
+      <li><strong>Shopify calls the webhook:</strong> StockPilot verifies the request and looks up the variant's threshold.</li>
+      <li><strong>The threshold is crossed:</strong> StockPilot records the alert and marks the variant so it won't repeat.</li>
+      <li><strong>The merchant is told:</strong> in the app's alert log, and on Slack or by email if those are set up.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Built with</h2>
+  <div class="tags">
+    <span>React Router 7</span><span>Shopify App Bridge</span><span>Polaris web components</span><span>Admin GraphQL API</span><span>Webhooks</span><span>Prisma</span><span>Node 22</span><span>TypeScript</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">Built by Krishna R., full-stack developer for Shopify apps, AI chatbots and Next.js web apps. <a href="https://www.upwork.com/freelancers/~01bfbd8aceda6c4b81">Hire me on Upwork</a>.</div>
+</footer>
+</body>
+</html>
